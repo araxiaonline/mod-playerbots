@@ -52,7 +52,8 @@ void RestoShamanStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
 
     // Range/Mana Triggers
     triggers.push_back(new TriggerNode("enemy too close for spell", { NextAction("flee", ACTION_MOVE + 9) }));
-    triggers.push_back(new TriggerNode("party member to heal out of spell range", { NextAction("reach party member to heal", ACTION_CRITICAL_HEAL + 1) }));
+    // Above critical heals so an OOR ally moves first instead of wasting the tick on a failed cast.
+    triggers.push_back(new TriggerNode("party member to heal out of spell range", { NextAction("reach party member to heal", ACTION_CRITICAL_HEAL + 6) }));
     triggers.push_back(new TriggerNode("water shield", { NextAction("water shield", 19.5f) }));
 }
 

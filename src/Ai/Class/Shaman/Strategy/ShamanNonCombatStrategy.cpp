@@ -89,20 +89,22 @@ void ShamanNonCombatStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
 
     // Healing/Resurrect Triggers
     triggers.push_back(new TriggerNode("party member dead", { NextAction("ancestral spirit", ACTION_CRITICAL_HEAL + 10) }));
-    // Same spell order as combat resto; unknown spells fall through via isPossible.
+    // Keep heal prios above cleanses (24/23) and imbues (22) still queued below.
+    // Unknown spells fall through via isPossible.
     triggers.push_back(new TriggerNode("party member critical health", { NextAction("riptide on party", ACTION_CRITICAL_HEAL + 5),
                                                                          NextAction("lesser healing wave on party", ACTION_CRITICAL_HEAL + 4),
                                                                          NextAction("healing wave on party", ACTION_CRITICAL_HEAL + 3) }));
-    triggers.push_back(new TriggerNode("party member low health", { NextAction("riptide on party", ACTION_MEDIUM_HEAL + 5),
-                                                                    NextAction("healing wave on party", ACTION_MEDIUM_HEAL + 4),
-                                                                    NextAction("lesser healing wave on party", ACTION_MEDIUM_HEAL + 3) }));
-    triggers.push_back(new TriggerNode("party member medium health", { NextAction("riptide on party", ACTION_MEDIUM_HEAL + 2),
-                                                                       NextAction("healing wave on party", ACTION_MEDIUM_HEAL + 1),
-                                                                       NextAction("lesser healing wave on party", ACTION_MEDIUM_HEAL) }));
-    triggers.push_back(new TriggerNode("party member almost full health", { NextAction("riptide on party", ACTION_LIGHT_HEAL + 2),
-                                                                            NextAction("lesser healing wave on party", ACTION_LIGHT_HEAL + 1) }));
-    triggers.push_back(new TriggerNode("group heal setting", { NextAction("riptide on party", ACTION_MEDIUM_HEAL + 7),
-                                                               NextAction("chain heal on party", ACTION_MEDIUM_HEAL + 6) }));
+    triggers.push_back(new TriggerNode("party member low health", { NextAction("riptide on party", 29.0f),
+                                                                    NextAction("healing wave on party", 28.0f),
+                                                                    NextAction("lesser healing wave on party", 27.0f) }));
+    triggers.push_back(new TriggerNode("party member medium health", { NextAction("riptide on party", 27.0f),
+                                                                       NextAction("healing wave on party", 26.0f),
+                                                                       NextAction("lesser healing wave on party", 25.0f) }));
+    triggers.push_back(new TriggerNode("party member almost full health", { NextAction("riptide on party", 25.0f),
+                                                                            NextAction("lesser healing wave on party", 24.5f),
+                                                                            NextAction("healing wave on party", 24.0f) }));
+    triggers.push_back(new TriggerNode("group heal setting", { NextAction("riptide on party", 27.0f),
+                                                               NextAction("chain heal on party", 26.0f) }));
 
     // Cure Triggers
     triggers.push_back(new TriggerNode("cleanse spirit poison", { NextAction("cleanse spirit", 24.0f) }));
